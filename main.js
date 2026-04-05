@@ -1,5 +1,12 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow,ipcMain} = require('electron');
 const path = require('path');
+
+const folderPath = app.getPath('userData');
+const filePath = path.join(folderPath, 'settings.json');
+
+
+
+
 
 function createWindow(){
     const win = new BrowserWindow({
@@ -13,5 +20,13 @@ function createWindow(){
     win.loadFile('renderer/index.html');
     win.webContents.openDevTools();
 }
+//ipcMain
+//ipcMain.handle();
+
+
 
 app.whenReady().then(createWindow);
+
+app.on('window-all-closed',()=>{
+    if(process.platform!='darwin')app.quit();
+})

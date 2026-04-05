@@ -60,3 +60,16 @@ input {
     margin-top: .5rem;
     margin: auto;
 }
+#attempt{
+    display: none;
+}
+#hist{
+    
+    margin-top: 20px;
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+      border: 1px solid white;
+      padding: 8px;
+}

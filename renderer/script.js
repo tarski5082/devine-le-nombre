@@ -56,7 +56,8 @@ sub.addEventListener('click',function(event){
     user_=user.value;
     titre.textContent = 'Bienvenue '+ user_;
     user.style.setProperty('display','none');
-    guess.style.setProperty('display','block');   
+    guess.style.setProperty('display','block');
+    sub.style.setProperty('display','none');   
 });
 
 

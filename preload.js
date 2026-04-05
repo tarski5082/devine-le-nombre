@@ -1,4 +1,15 @@
-const{contextBridge,ipcRenderer}= require('electron');
+const { contextBridge, ipcRenderer } = require('electron');
 
+contextBridge.exposeInMainWorld('guess', {
+    
+    setUser: (user) => {
+        ipcRenderer.send('set-user', user);
+    },
 
-//contextBridge.exposeInMainWorld();
+    check: async (num) => {
+        return await ipcRenderer.invoke('guess:check', num);
+    },
+    newGame:async() => {
+        return await ipcRenderer.invoke('guess:new');
+    }
+});
